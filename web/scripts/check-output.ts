@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
 const out = fileURLToPath(new URL('../dist/', import.meta.url));
-const paths = ['about', 'engineering', 'writing', 'cars'];
+const paths = ['about', 'engineering', 'writing', 'cars', 'resume'];
 const expected = new Set([
   'index.html', '404.html', 'index.md', 'llms.txt', 'portfolio/mark.svg',
-  'portfolio/layers.svg', 'DANFINN5-EuroClassics-1.0.0-resolved.json',
+  'portfolio/layers.svg', 'resume/Daniel-Finn-Resume.pdf', 'DANFINN5-EuroClassics-1.0.0-resolved.json',
   ...paths.flatMap(p => [p + '/index.html', p + '/index.md']),
 ]);
 // A private build has no canonical URL. Keep portable Markdown and the index,
@@ -28,6 +28,11 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
   if (omit.has(name)) { unlinkSync(full); continue; }
   assert(expected.has(name) || /^_astro\/(?:Site\.[\w-]+\.css|(?:Catalog|client|react)\.[\w-]+\.js)$/.test(name),
     'Unexpected file in web output: ' + name);
+  if (name.endsWith('.pdf')) {
+    assert.equal(readFileSync(full).subarray(0, 5).toString(), '%PDF-', 'Expected a PDF');
+    files.add(name);
+    continue;
+  }
   const data = readFileSync(full, 'utf8');
   assert(!/basic-auth:|\/(?:pdfs|samples|writing_samples)\/|localhost:4321|\/workspace\//i.test(data),
     'Check for references to local or private content in ' + name);

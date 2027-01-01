@@ -12,7 +12,8 @@ from playwright.sync_api import sync_playwright
 
 # Keep a clean checkout ready for the explicit release step.
 sys.dont_write_bytecode = True
-from public import ROOT, PAGES, build, fingerprint
+from public import ROOT, WEB, PAGES, build, fingerprint
+from resume import PDF, check_pdf
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -22,6 +23,35 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("X-Robots-Tag", "noindex, nofollow")
         super().end_headers()
+
+
+def check_resume(page, base):
+    page.locator("nav").get_by_role("link", name="Résumé", exact=True).click()
+    assert page.url == base + "/resume/"
+    assert page.locator("h1").inner_text() == "Daniel R. Finn"
+    markdown = page.get_by_role("link", name="View Markdown")
+    assert markdown.get_attribute("href") == "/resume/index.md"
+    source = page.request.get(base + "/resume/index.md").text()
+    body = (WEB / "src/content/docs/resume.mdx").read_text().split("---", 2)[2]
+    assert source.strip() == ("# Daniel R. Finn" + body).strip()
+    markdown.click()
+    dialog = page.get_by_role("dialog")
+    dialog.wait_for()
+    assert dialog.locator("pre").text_content() == source
+    with page.expect_download() as event:
+        dialog.get_by_role("link", name="Download Markdown").click()
+    assert event.value.path().read_text() == source
+    page.keyboard.press("Escape")
+    assert not dialog.is_visible()
+    for sample in ("https://github.com/digitalocean-labs/mcp-digitalocean/pull/531",
+                   "https://docs.digitalocean.com/reference/mcp/documentation-search-api/"):
+        assert sample in source and page.locator(f'main a[href="{sample}"]').first.is_visible()
+    pdf = page.get_by_role("link", name="Download PDF")
+    assert pdf.get_attribute("href") == "/" + PDF
+    assert pdf.get_attribute("download") is not None
+    with page.expect_download() as event:
+        pdf.click()
+    check_pdf(event.value.path().read_bytes(), page)
 
 
 def exercise(base):
@@ -53,6 +83,8 @@ def exercise(base):
                     assert md and md.endswith("/index.md")
                     response = page.request.get(base + md)
                     assert response.ok and "# " + page.locator("h1").inner_text() in response.text()
+            page.goto(base)
+            check_resume(page, base)
             page.goto(base)
             assert page.locator("#work li").count() == 3
             page.locator('#work a[href="/cars/"]').click()

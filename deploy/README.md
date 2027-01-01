@@ -16,6 +16,19 @@ GitHub Actions runs the checks on pushes and pull requests to `portfolio-refresh
 
 The test reruns the search queries against the demo’s index. To review a scoring change, run `python tools/report.py > ../catalog-new.json` and compare it with `web/src/data/catalog.json`. Build checks reject unknown output paths and private sample references.
 
+## Update the résumé
+
+Edit [resume.mdx](../web/src/content/docs/resume.mdx). The site renders that file as HTML and Markdown. Keep the body in plain Markdown and omit private contact details.
+
+After installing the dependencies above, run these commands from the repository root.
+
+```sh
+python deploy/resume.py
+python deploy/verify.py ../review-resume
+```
+
+The first command prints the page in Chromium. Review [the PDF](../web/public/resume/Daniel-Finn-Resume.pdf) and commit it with the source. CI downloads both formats, compares the Markdown with the source and checks the PDF’s page count, reading order and links. Keeping the reviewed PDF in Git lets the hosting provider build the site without a browser.
+
 ## Vercel
 
 Use a standalone personal Hobby project. Keep it disconnected from Git during private review. Vercel treats the first deployment as a production deployment. Before uploading anything, confirm the Hobby team and enable Vercel Authentication for **All Deployments** with no access exceptions or shared links. The CLI supports creating and protecting the empty project separately.

@@ -3,6 +3,7 @@ import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -11,7 +12,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 PAGES = ("index.html", "about/index.html", "writing/index.html", "engineering/index.html",
-         "cars/index.html", "404.html")
+         "cars/index.html", "resume/index.html", "404.html")
+PHONE = re.compile(r"tel:|(?<!\w)(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b", re.I)
 
 
 class Links(HTMLParser):
@@ -45,6 +47,9 @@ def build(destination, expected=None):
         raise FileExistsError("Use a fresh output directory.")
     subprocess.run(["pnpm", "run", "build"], cwd=WEB, check=True)
     out = WEB / "dist"
+    for file in ("resume/index.html", "resume/index.md"):
+        if PHONE.search((out / file).read_text()):
+            raise ValueError(f"Check {file} for a private phone number")
     for page in PAGES:
         links = Links(out)
         links.feed((out / page).read_text())

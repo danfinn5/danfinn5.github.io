@@ -5,6 +5,7 @@ I built this site with Astro, TypeScript and Cloudflare Nimbus. The writing samp
 - [How I changed search ranking](src/content/docs/engineering.mdx) · [Go implementation and benchmark](https://github.com/digitalocean-labs/mcp-digitalocean/pull/531)
 - [Cloud networking guides and API documentation](src/content/docs/writing.mdx)
 - [Experience](src/content/docs/about.mdx)
+- [Résumé](src/content/docs/resume.mdx) · [Print the PDF and check the downloads](../deploy/#update-the-résumé)
 
 ## Try the API explorer
 
