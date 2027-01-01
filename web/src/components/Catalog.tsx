@@ -48,7 +48,7 @@ export default function Catalog() {
       <div id="matches" aria-live="polite" aria-atomic="true">
         {!matches.length && (
           <p>
-            No matching request. Try “Porsche”, “collection” or an HTTP method.
+            No matching request. Try "Porsche", "collection" or an HTTP method.
           </p>
         )}
         {matches.map((op, i) => (
@@ -77,22 +77,22 @@ export default function Catalog() {
           </details>
         ))}
       </div>
-      <details className=”evaluation”>
+      <details className="evaluation">
         <summary>How well does the search work?</summary>
         <p>
           In {report.tasks} hand-picked examples, searching HTTP methods, paths
-          and OpenAPI summaries ranked the intended request first{“ “}
+          and OpenAPI summaries ranked the intended request first{" "}
           <strong>{report.baseline}</strong> times. Including task names and
           keywords raised that to <strong>{report.enriched}</strong>.
         </p>
         <p>
           The test uses ClickHouse to score the sample queries offline. Your
-          searches stay in this browser. See the{“ “}
-          <a href=”/engineering/”>engineering case study</a> for a side-by-side
+          searches stay in this browser. See the{" "}
+          <a href="/engineering/">engineering case study</a> for a side-by-side
           comparison.
         </p>
         {report.misses.map((miss) => (
-          <p key={miss}>One miss was “{miss}”.</p>
+          <p key={miss}>One miss was "{miss}".</p>
         ))}
       </details>
       <noscript>
