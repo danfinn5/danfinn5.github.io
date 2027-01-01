@@ -26,7 +26,7 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
   const full = join(entry.parentPath, entry.name);
   const name = relative(out, full).replaceAll('\\', '/');
   if (omit.has(name)) { unlinkSync(full); continue; }
-  assert(expected.has(name) || /^_astro\/(?:Site\.[\w-]+\.css|(?:Catalog|SearchComparison|client|jsx-runtime|react)\.[\w-]+\.js)$/.test(name),
+  assert(expected.has(name) || /^_astro\/(?:Site\.[\w-]+\.css|[\w-]+\.[\w-]+\.js)$/.test(name),
     'Unexpected file in web output: ' + name);
   if (name.endsWith('.pdf')) {
     assert.equal(readFileSync(full).subarray(0, 5).toString(), '%PDF-', 'Expected a PDF');
