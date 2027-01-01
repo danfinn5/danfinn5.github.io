@@ -1,26 +1,17 @@
 ---
-title: "FAQ"
+title: FAQ
 weight: 7
-description: "Frequently asked questions about the Classic European Cars API."
+description: Common questions about the Classic European Cars API sample.
 ---
 
-This section answers some of the most frequently asked questions about the Classic European Cars API.
+## Can I get a real access token?
 
-## How do I get an OAuth2 token?
+The [authentication example](/docs/api_docs/auth/) documents the flow for a fictional service. The demo has no token issuer.
 
-To obtain an OAuth2 token, follow the steps in the [Authentication]({{< relref "auth.md" >}}) section. You’ll need your client ID, client secret, and authorization code to request a token.
+## Why did my collection stay the same after an update?
 
-## What do I do if I encounter a 401 Unauthorized error?
+A mock server can return a sample response even after a successful write. To check your request, compare the JSON with the [collection example](/docs/api_docs/use_cases/).
 
-Ensure that you are sending the access token in the `Authorization` header with the correct format:
-```plaintext
-Authorization: Bearer <your_access_token>
-```
+## Which ID goes in the path?
 
-## Can I update a car collection after it’s created?
-
-Yes, you can update a car collection by sending a `PUT` request to the `/collections/{id}` endpoint.
-
-## What data formats are supported?
-
-All API requests and responses use JSON format.
+Use the collection ID in `/collections/{id}`. Put car IDs in the `cars` array in the request body.

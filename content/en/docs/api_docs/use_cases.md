@@ -1,44 +1,35 @@
 ---
-title: "Use Cases"
+title: Create and update a collection
 weight: 6
-description: "Examples of how to use the API for different workflows."
+description: Store car IDs in a collection and keep existing members when you add a car.
 ---
 
-Here are some common use cases for the Classic European Cars API.
+A collection has its own ID. Its `cars` array contains IDs from the catalog. These examples continue the [Porsche lookup](/docs/api_docs/gettingstarted/) and illustrate the API contract. The mock server does not guarantee that writes persist.
 
-## Create a Collection
+## Create a collection
 
-This example shows how to create a car collection and then add cars to it.
+Send a `POST` request to `/collections` with the `write` scope and a JSON body. The collection name is required.
 
-1. **Create a new collection**  
-   Use the following POST request:
-   ```json
-   POST /collections
-   {
-      "name": "My Classic Cars",
-      "description": "A collection of classic European cars.",
-      "cars": []
-   }
-   ```
-
-2. **Add a car to the collection**  
-   Once the collection is created, add a car to the collection using the car ID:
-   ```json
-   PUT /collections/{collection_id}/cars
-   {
-      "car_id": "car123"
-   }
-   ```
-
-3. **Retrieve the collection**  
-   Retrieve details of the collection:
-   ```plaintext
-   GET /collections/{collection_id}
-   ```
-
-## Retrieve Specific Cars
-
-You can filter cars by make, model, year, or country using query parameters:
-```plaintext
-GET /cars?make=BMW&year=1980
+```json
+{
+  "name": "Transaxle cars",
+  "cars": ["car123"]
+}
 ```
+
+A successful request returns `201 Created`. List collections with `GET /collections` and find the new entry by name. Copy its `id`, shown here as `collection123`.
+
+## Add a second car
+
+1. Retrieve the current collection with `GET /collections/collection123` using the `read` scope.
+2. Append the second car’s ID to the existing list. Keep the collection name and any description.
+3. Send the complete updated representation to `PUT /collections/collection123` using the `write` scope.
+
+```json
+{
+  "name": "Transaxle cars",
+  "cars": ["car123", "car124"]
+}
+```
+
+A successful update returns `200 OK`. Retrieve the collection again and check its `cars` array for both IDs. Sending only the new ID would omit the original car from the replacement.

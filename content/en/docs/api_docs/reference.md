@@ -1,9 +1,9 @@
 ---
-title: Euro Classics API Reference
+title: Classic European Cars API Reference
 type: "swagger"
 weight: 4
-description: "Reference for the Euro Classics API."
+description: "Reference for the Classic European Cars API."
 ---
 
-Below is a complete reference for all API endpoints, available directly via the Swagger UI:
+Inspect the sample endpoints and schemas below. The service is a mock. Use sample values only.
 {{< swaggerui src="DANFINN5-EuroClassics-1.0.0-resolved.json" >}}

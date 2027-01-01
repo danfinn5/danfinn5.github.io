@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Classic European Cars API",
-    "description": "Please note: This is a work in progress using Swagger Hub as a tool for creating the API spec and Hugo with Github Pages to serve the documentation. <br><br>This is a sample set of interactive documentaiton for an API that provides information about classic European cars, allowing users to manage their personal collections and contribute data. It uses OAuth2 Access Code Flow for security.",
+    "description": "Sample OpenAPI definition for a fictional car collection service. The server is a mock and the OAuth endpoints are placeholders. Use example data only.",
     "version": "1.0.0"
   },
   "servers": [
@@ -358,8 +358,8 @@
         "type": "oauth2",
         "flows": {
           "authorizationCode": {
-            "authorizationUrl": "http://example.com/oauth/auth",
-            "tokenUrl": "http://example.com/oauth/token",
+            "authorizationUrl": "https://example.com/oauth/auth",
+            "tokenUrl": "https://example.com/oauth/token",
             "scopes": {
               "write": "allows modifying resources",
               "read": "allows reading resources"
