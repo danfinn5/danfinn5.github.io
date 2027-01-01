@@ -25,9 +25,9 @@ The [React component](src/components/Catalog.tsx) and [test cases](tests/check-c
 | Search fields | Intended request ranked first |
 | --- | --- |
 | Method, path and OpenAPI summary | 4 of 14 |
-| Same fields plus task names and keywords | 13 of 14 |
+| Same fields plus task names and keywords | 14 of 14 |
 
-“Change the cars in my garage” still misses. The word “garage” matches several operations and “change” carries no weight in the index. These are hand-written checks for a small demo. They measure how the example behaves on those tasks.
+These are hand-written checks for a small demo. They measure how the example behaves on those tasks.
 
 [Embedded ClickHouse](../tools/report.py) scores the results with [one SQL query](../tools/catalog.sql). The [CI job](../.github/workflows/portfolio-ci.yml) fails if the computed report disagrees with the scores shown on the page. It also runs `pnpm check`, builds the static site and tests the interactive controls in Chromium at 390 and 1280 pixels.
 

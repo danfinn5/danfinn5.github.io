@@ -1,4 +1,4 @@
-"""Run from any directory with Node and chdb 3.7.2 installed."""
+"""Run from any directory with Node 24+ (native .ts type-stripping) and chdb 3.7.2."""
 import json
 import os
 from pathlib import Path

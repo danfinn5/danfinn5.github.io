@@ -9,6 +9,8 @@ menu:
 description: Dan Finn’s experience in technical writing, documentation engineering and team management.
 ---
 
+![Dan Finn](/portfolio/dan-finn.jpg)
+
 I’m a technical writing manager in Somerville, Massachusetts. I’ve led documentation teams in the US and India and written for developers working with cloud infrastructure, APIs and financial software.
 
 [Email me](mailto:danfinn5@gmail.com) · [LinkedIn](https://www.linkedin.com/in/danielrfinn/) · [GitHub](https://github.com/danfinn5)
@@ -19,11 +21,11 @@ I’m a technical writing manager in Somerville, Massachusetts. I’ve led docum
 
 **Manager, Technical Writing** · September 2026 – present
 
-I manage the [product documentation team](https://docs.digitalocean.com/). I work with engineering and product leads to plan launches, review code and coach writers who want to lead engineering projects. I also built the [Documentation Search API](/engineering/).
+I manage the [product documentation team](https://docs.digitalocean.com/). I lead the docs automation program, including the Go service and automation roadmap I built as a senior writer. I rebuilt the search behind our MCP server and opened it as the [Documentation Search API](/engineering/). I designed Markdown delivery at the CDN edge and published agent discovery files so AI coding agents can find and read the docs. I opened docs contribution to about 75 people across engineering and product teams, and started a benchmark where coding agents build multi-product apps on DigitalOcean and a checker grades the result.
 
 **Senior Technical Writer II** · October 2025 – August 2026
 
-I wrote [networking guides](/writing/), built a Go service for documentation automation and contributed search tools to DigitalOcean’s open-source MCP server.
+I joined as the primary networking writer and within two months was also building the team’s automation and AI-readability layer. I built the team’s Go automation service on my own, from CI/CD to secrets handling and the first scheduled jobs, and wrote the automation roadmap it runs against. I led the work that made the docs readable by AI agents: section-level llms.txt files, a chunked index and Markdown versions of every page. I [wrote the networking docs](/writing/) for NAT Gateway, BYOIP, VPC peering and Private Droplets. In August I took operational ownership of docs.digitalocean.com, found no working uptime monitoring and set it up with Cloud Operations.
 
 ### Epsilon
 

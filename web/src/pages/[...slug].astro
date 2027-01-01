@@ -1,6 +1,7 @@
 ---
 import { getDocsStaticPaths, getDocsPage } from '@cloudflare/nimbus-docs/runtime';
 import Catalog from '../components/Catalog';
+import SearchComparison from '../components/SearchComparison';
 import Site from '../layouts/Site.astro';
 import Resume from '../components/Resume.astro';
 export const getStaticPaths = getDocsStaticPaths;
@@ -20,6 +21,7 @@ const { title, description, kicker } = entry.data;
       </div>
       <h1>{title}</h1>
       <div class="prose"><Content /></div>
+      {entry.id === 'engineering' && <SearchComparison client:load />}
       {entry.id === 'cars' && <Catalog client:load />}
     </article>
   )}

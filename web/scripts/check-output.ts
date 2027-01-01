@@ -8,7 +8,7 @@ const out = fileURLToPath(new URL('../dist/', import.meta.url));
 const paths = ['about', 'engineering', 'writing', 'cars', 'resume'];
 const expected = new Set([
   'index.html', '404.html', 'index.md', 'llms.txt', 'portfolio/mark.svg',
-  'portfolio/layers.svg', 'resume/Daniel-Finn-Resume.pdf', 'DANFINN5-EuroClassics-1.0.0-resolved.json',
+  'portfolio/layers.svg', 'portfolio/dan-finn.jpg', 'resume/Daniel-Finn-Resume.pdf', 'DANFINN5-EuroClassics-1.0.0-resolved.json',
   ...paths.flatMap(p => [p + '/index.html', p + '/index.md']),
 ]);
 // A private build has no canonical URL. Keep portable Markdown and the index,
@@ -26,10 +26,14 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
   const full = join(entry.parentPath, entry.name);
   const name = relative(out, full).replaceAll('\\', '/');
   if (omit.has(name)) { unlinkSync(full); continue; }
-  assert(expected.has(name) || /^_astro\/(?:Site\.[\w-]+\.css|(?:Catalog|client|react)\.[\w-]+\.js)$/.test(name),
+  assert(expected.has(name) || /^_astro\/(?:Site\.[\w-]+\.css|(?:Catalog|SearchComparison|client|react)\.[\w-]+\.js)$/.test(name),
     'Unexpected file in web output: ' + name);
   if (name.endsWith('.pdf')) {
     assert.equal(readFileSync(full).subarray(0, 5).toString(), '%PDF-', 'Expected a PDF');
+    files.add(name);
+    continue;
+  }
+  if (name.endsWith('.jpg')) {
     files.add(name);
     continue;
   }
