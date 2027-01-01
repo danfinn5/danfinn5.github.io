@@ -1,4 +1,5 @@
 """Build the small, public portfolio in an isolated Hugo project."""
+import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -49,7 +50,14 @@ def check_demo():
         raise ValueError("Stale demo evaluation. Run python tools/report.py and review the changes.")
 
 
-def build(destination):
+def fingerprint(directory):
+    """Identify the exact public paths and bytes that were tested."""
+    hashes = [(file.relative_to(directory).as_posix(), hashlib.sha256(file.read_bytes()).hexdigest())
+              for file in sorted(directory.rglob("*")) if file.is_file()]
+    return hashlib.sha256(json.dumps(hashes, separators=(",", ":")).encode()).hexdigest()
+
+
+def build(destination, expected=None):
     if destination.exists():
         raise FileExistsError("Use a fresh output directory. Never reuse the Netlify output.")
     check_demo()
@@ -78,10 +86,12 @@ def build(destination):
                 raise ValueError("Private sample reference in " + name)
             if name.endswith(".html"):
                 Links().feed(text)
+        if expected is not None and fingerprint(out) != expected:
+            raise ValueError("This build differs from the reviewed candidate")
         shutil.copytree(out, destination)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python3 deploy/public.py NEW_DIRECTORY")
-    build(Path(sys.argv[1]))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: python3 deploy/public.py NEW_DIRECTORY [APPROVED_SHA256]")
+    build(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) == 3 else None)

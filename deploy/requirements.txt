@@ -1,0 +1,2 @@
+chdb==3.7.2
+playwright==1.62.0

@@ -1,0 +1,44 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [portfolio-refresh, main]
+  pull_request:
+    branches: [portfolio-refresh, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned Hugo and test tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/hugo"
+          cd "$RUNNER_TEMP/hugo"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gohugoio/hugo/releases/download/v0.125.7/hugo_extended_0.125.7_linux-amd64.tar.gz -o hugo.tgz
+          echo '8ef7c13cd2558ca3038ec2837213f7e42b93656ef973c73ae5f03b2fb5c5495b  hugo.tgz' | sha256sum --check
+          tar -xzf hugo.tgz hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+          python -m pip install -r "$GITHUB_WORKSPACE/deploy/requirements.txt"
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Build and test on a loopback server
+        run: python deploy/verify.py "$RUNNER_TEMP/portfolio"
