@@ -48,8 +48,14 @@ def exercise(base):
                 response = page.goto(url)
                 assert response.ok and page.locator("h1").count() == 1, url
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), url
+                if path not in ("index.html", "404.html"):
+                    md = page.get_by_role("link", name="View Markdown").get_attribute("href")
+                    assert md and md.endswith("/index.md")
+                    response = page.request.get(base + md)
+                    assert response.ok and "# " + page.locator("h1").inner_text() in response.text()
             page.goto(base)
-            page.locator('a[href="/cars/"]').first.click()
+            assert page.locator("#work li").count() == 3
+            page.locator('#work a[href="/cars/"]').click()
             for label, method in [("Add a second car", "PUT /collections/"),
                                   ("Delete a collection", "DELETE /collections/"),
                                   ("Find a 1988 Porsche", "GET /cars?")]:
@@ -62,6 +68,8 @@ def exercise(base):
             assert page.locator("#matches details").count() == 7
             page.locator(".evaluation summary").click()
             assert "ClickHouse" in page.locator(".evaluation").inner_text()
+            page.get_by_role("link", name="About", exact=True).first.click()
+            assert page.locator("h1").inner_text() == "Dan Finn"
         browser.close()
     if errors:
         raise RuntimeError(errors)
@@ -71,7 +79,7 @@ def verify(dest):
     if not __debug__:
         raise RuntimeError("Python assertions must be enabled")
     result = subprocess.check_output([sys.executable, ROOT / "tools/report.py"])
-    if json.loads(result) != json.loads((ROOT / "data/catalog.json").read_text()):
+    if json.loads(result) != json.loads((ROOT / "web/src/data/catalog.json").read_text()):
         raise ValueError("ClickHouse results differ from the checked-in report")
     build(dest)
     handler = functools.partial(Handler, directory=str(dest))

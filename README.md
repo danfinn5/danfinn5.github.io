@@ -1,59 +1,24 @@
+# Dan Finn · Documentation engineering
 
-# Portfolio Site
+I lead the team that writes DigitalOcean’s product documentation and runs the site.
+This repository contains my [Astro portfolio](web/) and an older archive of writing samples built with Hugo and Docsy.
 
-This repository hosts the source code for my personal portfolio website, built using the Hugo static site generator, swagger, github actions, and a few other bits and pieces. It features a fast and efficient framework to showcase my writing samples, projects, and technical documentation expertise. 
+## Selected work
 
-The website highlights my skills in:
-- Technical writing for developer and user documentation
-- REST API documentation
-- Markdown, Git, and version control practices
-- Creating and maintaining static websites using Hugo
-- (formerly) Use of GitHub workflows for automating deployments
-- (currently) Use of Netlify for automating deployments and hosting this site.
-<!-- - Python scripting for automating processes -->
+- **[Documentation search](web/src/content/docs/engineering.mdx)**. I built the [Search API](https://github.com/digitalocean-labs/mcp-digitalocean/pull/533) and wrote its [reference](https://docs.digitalocean.com/reference/mcp/documentation-search-api/). A [change to the Go ranking code](https://github.com/digitalocean-labs/mcp-digitalocean/pull/531) put an answer first for 74 of 94 test queries, up from 50.
+- **[Cloud networking](web/src/content/docs/writing.mdx)**. Three guides on routing traffic between private networks, using a NAT gateway and creating a virtual machine.
+- **[Classic European Cars API](web/)**. A React demo that matches a task to a request in a fictional OpenAPI spec. The same search code runs in the browser and in a [ClickHouse evaluation](tools/catalog.sql).
 
-## Overview
+## Run the portfolio
 
-This site uses the [Docsy theme](https://github.com/google/docsy), a responsive and flexible theme optimized for technical documentation. The website is designed to provide clear and structured information with an emphasis on readability and easy navigation.
+Use Node.js 24 and pnpm 11.25.0. A regular clone is enough.
 
-## Key Features
+```sh
+cd web
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-- **Writing Samples**: A showcase of my professional technical writing projects, including API documentation and user guides.
-- **Automated Release Notes**: Integration with GitHub workflows to generate and publish release notes.
-- **Responsive Design**: Optimized for viewing on various devices, including desktop, tablet, and mobile.
-- **Mermaid Diagrams**: Utilized for visual representations of workflows, providing clear insight into complex technical processes.
-- **Markdown Support**: All content is written in Markdown, ensuring a clean and efficient workflow.
-  
-## Build and Deployment
+[GitHub Actions](.github/workflows/portfolio-ci.yml) checks TypeScript, builds the site, validates the exported files, reruns the search evaluation and tests desktop and mobile layouts. See [build and release instructions](deploy/) for local checks and hosting.
 
-The site is built with Hugo, a fast and flexible static site generator. The content is structured in markdown and can be easily updated. I leverage GitHub workflows to automate the deployment process, ensuring that new content is published without manual intervention.
-
-### How to Run Locally
-
-To run this site locally for testing or further development, follow these steps:
-
-1. **Install Hugo:**
-   Download and install Hugo by following the instructions [here](https://gohugo.io/getting-started/installing/).
-
-2. **Clone this repository:**
-   ```bash
-   git clone https://github.com/danfinn5/danfinn5.github.io.git
-   cd danfinn5.github.io
-   ```
-
-3. **Run Hugo:**
-   Start the Hugo server to see the changes live in your browser.
-   ```bash
-   hugo server
-   ```
-
-4. **View the site:**
-   Open your browser and navigate to `http://localhost:1313` to view the site locally.
-
-### Deployment
-
-The site is deployed using GitHub Pages. The `publish_dir` is set to the `docs/` directory for smooth integration with GitHub Pages. The process is automated through GitHub workflows, ensuring that the latest updates are reflected on the live site.
-
-## Contributing
-
-If you find any issues or have suggestions for improving the site, feel free to open an issue or submit a pull request. I welcome feedback and contributions to improve the website.
+The root Hugo project continues to support earlier [Netlify samples](https://danfinn5.netlify.app/docs/). The new build only uses the web directory.

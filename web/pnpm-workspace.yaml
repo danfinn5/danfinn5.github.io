@@ -1,0 +1,8 @@
+minimumReleaseAgeExclude:
+  - '@astrojs/react-renderer@0.1.8'
+  - '@astrojs/react@7.1.13'
+  - '@astrojs/runtime@0.1.9'
+  - astro@7.5.8
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

@@ -8,7 +8,7 @@ import tempfile
 import chdb
 
 tools = Path(__file__).resolve().parent
-rows = subprocess.check_output(["node", tools / "check-catalog.cjs"])
+rows = subprocess.check_output(["node", tools.parent / "web/tests/check-catalog.ts"])
 with tempfile.TemporaryDirectory() as temp:
     previous = os.getcwd()
     try:
