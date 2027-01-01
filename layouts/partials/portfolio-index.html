@@ -1,0 +1,13 @@
+<ol class="projects">
+  {{ range $page := .ByWeight }}
+  <li>
+    <a href="{{ $page.RelPermalink }}">
+      <span class="category">{{ $page.Params.topic }}</span>
+      <span class="summary"><strong>{{ $page.Params.headline | default $page.Title }}</strong>
+        <span>{{ $page.Description }}</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {{ end }}
+</ol>

@@ -1,49 +1,26 @@
 ---
-title: "Authentication"
+title: Authentication
 weight: 3
-description: "OAuth2 authentication information for the Euro Classics API."
+description: How the Classic European Cars API models authorization and access scopes.
 ---
 
-The Euro Classics API uses **OAuth2 Authorization Code Flow** for secure access to API endpoints. OAuth2 is an industry-standard protocol for authorization, which provides temporary tokens to allow clients to access resources securely.
+The sample specification uses the OAuth 2.0 authorization code flow. The authorization and token URLs at `example.com` are placeholders. This demo has no account registration or token service. Do not enter real credentials.
 
-## OAuth2 Flow
+## Choose a scope
 
-1. **Authorization Request**  
-   Navigate to the following authentication URL to log in or create an account and obtain an access token:
-   ```plaintext
-   GET http://example.com/oauth/auth
-   ```
+| Scope | Operations |
+| --- | --- |
+| `read` | Look up cars and list or retrieve collections. |
+| `write` | Create, replace or delete a collection. |
 
-2. **Receive Authorization Code**  
-   After login, you are redirected with an authorization code, which needs to be exchanged for an access token.
+A client that looks up cars and then creates a collection needs both scopes.
 
-3. **Exchange Authorization Code for Access Token**  
-   Use the following POST request to obtain an access token:
-   ```plaintext
-   POST http://example.com/oauth/token
-   ```
+## Read the examples
 
-4. **Using Access Tokens**  
-   Include the access token in the `Authorization` header of each request as a Bearer token:
-   ```plaintext
-   Authorization: Bearer <your_access_token>
-   ```
+In a deployment, the client would direct the user to the authorization server, exchange the returned code for an access token and send the token with each API request. The examples use this placeholder header.
 
-## Token Expiry and Refreshing Tokens
-
-Access tokens typically expire after a short time. You can refresh tokens without re-authenticating the user by sending a request to the token endpoint with the refresh token:
-```plaintext
-POST http://example.com/oauth/token
-{
-    "client_id": "<client_id>",
-    "client_secret": "<client_secret>",
-    "grant_type": "refresh_token",
-    "refresh_token": "<refresh_token>"
-}
+```http
+Authorization: Bearer SAMPLE_TOKEN
 ```
 
-## Scopes
-
-The following scopes are available:
-- `read`: Allows read-only access.
-- `write`: Allows modification of resources.
+See the [OpenAPI definition](/DANFINN5-EuroClassics-1.0.0-resolved.json) for the scope assigned to each operation.

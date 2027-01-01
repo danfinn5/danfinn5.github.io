@@ -1,0 +1,48 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [portfolio-refresh, main]
+  pull_request:
+    branches: [portfolio-refresh, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install the locked web dependencies
+        working-directory: web
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+      - name: Type-check Astro and React
+        working-directory: web
+        run: pnpm run check
+      - name: Install the browser and embedded ClickHouse
+        run: |
+          python -m pip install -r "$GITHUB_WORKSPACE/deploy/requirements.txt"
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Score search, build Astro and test desktop and mobile
+        run: python deploy/verify.py "$RUNNER_TEMP/portfolio"

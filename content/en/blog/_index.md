@@ -1,8 +1,5 @@
 ---
-title: Blog
-menu: {main: {weight: 30}}
+title: Site notes
 ---
 
-This is the **blog** section. It has two categories: News and Releases.
-
-Files in these directories will be listed in reverse chronological order.
+Notes on building and hosting this portfolio. For my open-source work, see [Engineering](/engineering/).

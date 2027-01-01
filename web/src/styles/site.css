@@ -1,0 +1,187 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../layouts";
+@source "../components";
+@source "../pages";
+:root {
+  --paper: #faf9f4;
+  --ink: #122f31;
+  --body: #2d4143;
+  --muted: #4a6262;
+  --rule: #c6ceca;
+  --accent: #b83e18;
+  --serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 2rem }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 "Helvetica Neue", Arial, "Liberation Sans", sans-serif }
+.wrap { width: min(1152px, 88%); margin-inline: auto }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:hover, nav [aria-current] { color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.skip { position: absolute; top: -5rem; left: 1rem; padding: .5rem 1rem; background: white }
+.skip:focus { top: .75rem }
+.mast { min-height: 86px; border-bottom: 1px solid var(--rule); font-size: .97rem; font-weight: 500 }
+.mast a, .button, .projects a { text-decoration: none }
+.brand { gap: 11px; font-size: 1.48rem; font-weight: 700; letter-spacing: -.055em }
+.brand img { width: 32px; height: 32px }
+nav { gap: clamp(20px, 3vw, 47px) }
+nav [aria-current] { text-decoration: underline; text-underline-offset: .45em }
+.intro { display: grid; grid-template-columns: 56% 44%; align-items: center; padding: clamp(40px,5vw,76px) 0 clamp(54px,6vw,92px) }
+.label, .category { font: 600 .77rem/1.6 var(--mono); letter-spacing: .085em; text-transform: uppercase; color: var(--accent) }
+.label { margin: 0 0 1.4rem }
+.label span { color: var(--muted); margin: 0 .26em }
+h1, h2, h3, .summary strong { font-family: var(--serif); font-weight: 400; text-wrap: balance; line-height: 1.1; letter-spacing: -.035em }
+h1 { margin: 0 }
+.intro h1 { font-size: clamp(3rem,7.05vw,5.7rem); letter-spacing: -.049em; line-height: .99 }
+.intro h1 span { color: var(--accent) }
+.lead { font-size: clamp(1.1rem,1.55vw,1.31rem); line-height: 1.55; color: var(--body); max-width: 29em; padding-right: 5% }
+.lead p { margin: 1.5rem 0 1.9rem }
+.actions { gap: 1.7rem; font-size: .98rem; font-weight: 600 }
+.button { background: var(--ink); color: white; padding: .78rem 1.2rem; border-radius: 4px }
+.button:hover { background: var(--accent); color: white }
+.drawing { width: 100%; height: auto }
+#work h2 { margin: 0 0 1.45rem; font-size: clamp(2rem,3vw,2.5rem) }
+.projects { margin: 0; padding: 0; list-style: none; counter-reset: work }
+.projects li { border-top: 1px solid var(--rule); counter-increment: work }
+.category::before { content: counter(work, decimal-leading-zero); color: var(--accent); margin-right: 1.2em }
+.projects a { display: grid; grid-template-columns: 22% 1fr; align-items: baseline; padding: 2rem 0; gap: 1rem }
+.category { color: var(--muted); font-weight: 500 }
+.summary strong { display: block; font-size: clamp(1.65rem,2.55vw,2.2rem) }
+.summary span { display: block; max-width: 43em; margin-top: .6rem; font-size: 1.04rem; color: var(--muted) }
+footer { margin-top: 4.5rem; border-top: 1px solid var(--rule); padding: 1.8rem 0 3rem; font-size: .93rem }
+.place { color: var(--muted) }
+.story { max-width: 48rem; margin: clamp(3rem,6vw,5rem) auto }
+.story h1 { margin: 1rem 0 1.6rem; font-size: clamp(2.55rem,5vw,4.35rem); letter-spacing: -.05em; line-height: 1.04 }
+.prose { font-size: 1.125rem; line-height: 1.72; color: var(--body) }
+.prose > p:first-child { font: 1.5rem/1.5 var(--serif); color: var(--ink) }
+.prose h2 { margin: 2.7rem 0 .9rem; font-size: 2rem; color: var(--ink) }
+.prose h3 { margin: 1.8rem 0 .8rem; font-size: 1.45rem; letter-spacing: -.015em }
+.prose a { color: #10595b; overflow-wrap: anywhere }
+.prose a:hover { color: var(--accent) }
+.prose li { margin-block: .6rem }
+.prose ul, .prose ol { padding-left: 1.35rem }
+.prose li::marker { color: var(--accent) }
+.prose code { font: .9em/1.6 var(--mono); overflow-wrap: anywhere }
+.prose pre { padding: 1rem; white-space: pre-wrap; background: var(--ink); color: white; border-radius: .3rem }
+@media(max-width: 850px) {
+  .projects a { grid-template-columns: 1fr; gap: .6rem }
+  .category { grid-column: 1 / -1 }
+  .lead { font-size: 1.05rem }
+  .label { font-size: .72rem }
+}
+@media(max-width: 720px) {
+  .wrap { width: 89% }
+  .mast { flex-wrap: wrap; padding: 1rem 0 .8rem; gap: 1rem }
+  .brand { font-size: 1.3rem; gap: .5rem }
+  .brand img { width: 27px; height: 27px }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: .35rem; font-size: clamp(.76rem,3.6vw,.96rem) }
+  .intro { display: flex; flex-direction: column; align-items: start; padding: 2.5rem 0 2rem }
+  .intro h1 { font-size: clamp(2rem,11.9vw,4.55rem) }
+  .intro .label { font-size: clamp(.6rem,2.55vw,.75rem); letter-spacing: .035em; margin-bottom: 1rem }
+  .lead { padding: 0; max-width: 34em }
+  .lead p { margin: 1.25rem 0 }
+  .drawing { width: min(82%,310px); align-self: center; margin-top: 1.75rem }
+  .projects a { padding: 1.5rem 0 }
+  .summary span, .actions { font-size: .97rem }
+  .actions { gap: 1rem }
+  .prose { font-size: 1.04rem }
+  .prose > p:first-child { font-size: 1.3rem }
+  footer { align-items: start; flex-direction: column; gap: .9rem; margin-top: 2rem }
+}
+@media print {
+  .mast, footer, .actions { display: none }
+  body { background: white }
+  .wrap, .story { width: 100%; margin: 0; max-width: none }
+  .prose { font-size: 11pt; line-height: 1.45 }
+  .story h1 { font-size: 27pt }
+  .prose h2 { font-size: 17pt; break-after: avoid }
+  .prose p, .prose li { break-inside: avoid }
+}
+.catalog { margin-top: 2rem }
+.catalog label { font-weight: 600 }
+.catalog input { display: block; width: 100%; padding: .8rem 1rem; margin: .5rem 0 .8rem; border: 1px solid var(--muted); border-radius: 4px; font: inherit; color: var(--ink) }
+.examples { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem }
+.examples button { font: inherit; font-size: .93rem; padding: .4rem .7rem; border-radius: 4px; background: transparent; color: var(--ink); border: 1px solid var(--rule); cursor: pointer }
+.examples button:hover { border-color: var(--ink) }
+.examples button[aria-pressed=true] { background: var(--ink); color: white }
+.catalog details { border-top: 1px solid var(--rule); padding-block: 1rem }
+.catalog summary { font-weight: 600; cursor: pointer }
+.catalog summary code { font: .91rem/1.5 var(--mono); color: var(--accent); margin-left: 1rem; display: inline-block }
+.catalog pre { padding: 1rem; color: white; background: var(--ink); border-radius: 4px; font: .97rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+.catalog small { font: .85rem/1.5 var(--mono); color: var(--muted) }
+.evaluation summary { color: #10595b }
+.comparison { margin: 2rem 0 }
+.comparison .examples { margin-bottom: 1rem }
+.comparison-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.comparison-panel { padding: 1rem; border: 1px solid var(--rule); border-radius: .3rem }
+.comparison-panel strong { display: block; font: 600 .77rem/1.6 var(--mono); letter-spacing: .085em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem }
+.comparison-panel code { display: block; font: .95rem/1.5 var(--mono); color: var(--accent); margin-bottom: .3rem }
+.comparison-panel span { display: block; font-size: .95rem; color: var(--body) }
+.comparison-hit { border-color: #10595b }
+.comparison-miss { background: #f5f0ea }
+.comparison-miss code { color: var(--muted) }
+@media(max-width: 700px) {
+  .catalog summary code { display: block; margin: .3rem 0 0 1.25rem }
+  .comparison-panels { grid-template-columns: 1fr }
+}
+.story .label { margin: 0 }
+.prose > p:first-child img { float: right; width: 140px; height: 140px; border-radius: 50%; margin: 0 0 1rem 1.5rem; object-fit: cover }
+.projects a:hover strong { text-decoration: underline; text-decoration-thickness: 1px }
+
+/* Résumé — the download is printed from this same article. */
+.resume { max-width: 54rem; margin: clamp(2.2rem, 4vw, 4.5rem) auto 0 }
+.resume-tools { display: flex; justify-content: space-between; align-items: center; gap: .85rem; flex-wrap: wrap }
+.resume-tools .label { margin: 0 }
+.resume-tools .button { display: inline-flex; align-items: center; gap: .55rem; padding: .65rem 1rem }
+.resume-copy { font-size: 1.06rem; color: var(--body); line-height: 1.6 }
+.resume-copy a, #markdown-view a { color: #10595b; overflow-wrap: anywhere }
+.resume-copy a:hover, #markdown-view a:hover { color: var(--accent) }
+.resume-copy :is(h1,h2,h3,strong) { color: var(--ink) }
+.resume-copy h1 { margin: .4em 0 .1em; font-size: clamp(2.85rem, 6vw, 4.8rem); letter-spacing: -.052em }
+.resume-copy p { margin: .5rem 0 0 }
+.resume-copy h1 + p { margin: 0; font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 500; color: var(--muted); text-wrap: balance }
+.resume-copy p:nth-of-type(2) { font-size: .96rem; line-height: 1.95 }
+@media print, (min-width: 480px) {
+  .resume-copy p:nth-of-type(2) br { display: none }
+  .resume-copy a[href^="mailto:"] { margin-right: 1.2em }
+}
+.resume-copy p:nth-of-type(3) { margin-top: 1.65rem; font: 1.45rem/1.47 var(--serif); color: var(--ink) }
+.resume-copy h2 { border-top: 1px solid var(--rule); margin: 2.2rem 0 1rem; padding-top: 1.5rem; font-size: 2.1rem }
+.resume-copy h3 { margin: 1.4rem 0 .45rem; font: 600 1.1rem/1.45 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.015em }
+.resume-copy h3:has(strong) { font-weight: 400 }
+.resume-copy h3 em { display: block; font: .87rem/1.6 var(--mono); letter-spacing: 0; color: var(--muted); margin-top: .18rem }
+.resume-copy ul { margin: .6rem 0 0; padding-left: 1.25em }
+.resume-copy li { padding-left: .2em; margin-bottom: .55em }
+.resume-copy li::marker { color: var(--accent) }
+#markdown-view { width: min(49rem, 92vw); padding: 1.25rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: .4rem }
+#markdown-view::backdrop { background: rgb(9 30 32 / 60%) }
+#markdown-view form { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+#markdown-view button { border: 1px solid var(--rule); background: transparent; padding: .25rem .65rem; font: inherit; color: inherit; cursor: pointer }
+#markdown-view pre { padding-block: 1rem; border-block: 1px solid var(--rule); max-height: 58dvh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: .915rem/1.6 var(--mono) }
+@media (max-width: 720px) {
+  .mast nav { flex-wrap: wrap; font-size: clamp(.76rem,3.35vw,.96rem) }
+  .resume-tools .label { flex-basis: 100% }
+  .resume-tools .actions { flex-wrap: wrap; font-size: .9rem; gap: .8rem }
+  .resume-tools .button { padding: .65rem .75rem; gap: .35rem }
+  .resume-copy h1 { margin-top: .65em }
+  .resume-copy p:nth-of-type(3) { font-size: 1.3rem }
+}
+@media print {
+  @page resume { size: letter; margin: .5in .62in }
+  .skip, .resume-tools, #markdown-view { display: none }
+  .resume { page: resume; max-width: none; margin: 0 }
+  .resume-copy { display: grid; grid-template-columns: 1fr auto; font: 10pt/1.27 Arial, "Liberation Sans", sans-serif; color: #222f35 }
+  .resume-copy > * { grid-column: 1 / -1 }
+  .resume-copy h1 { grid-column: 1; font-size: 27pt; margin: 0 }
+  .resume-copy h1 + p { grid-column: 2; font-size: 12pt; font-weight: 600; margin-top: 10pt; color: #10595b }
+  .resume-copy p:nth-of-type(2) { font-size: 9.7pt; word-spacing: .25em; line-height: 1.35; margin-top: 4pt }
+  .resume-copy p:nth-of-type(3) { font: 11.5pt/1.28 var(--serif); margin-top: 8pt; text-wrap: pretty }
+  .resume-copy h2 { margin: 8pt 0 3pt; padding-top: 5pt; font-size: 15pt; break-after: avoid }
+  .resume-copy h3 { display: flex; align-items: baseline; gap: .25em; margin: 5pt 0 1pt; font-size: 10pt; line-height: 1.3; break-after: avoid }
+  .resume-copy h3 em { margin-left: auto; font: 9.3pt/1.3 Arial, sans-serif; margin-top: 0 }
+  .resume-copy ul { margin: 2pt 0 0 }
+  .resume-copy li { padding: 0; margin: 0 0 3pt; break-inside: avoid }
+  .resume-copy p { margin-top: 1pt }
+}

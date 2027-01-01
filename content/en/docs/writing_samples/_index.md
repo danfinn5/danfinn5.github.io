@@ -1,12 +1,12 @@
 ---
 title: Writing Samples
-description: Writing samples including Installation, Configuration, Administrator guides, and Service Requirements.
+description: Installation, administration and service requirements for enterprise software.
 date: 2024-06-25
 weight: 2
 ---
 
 ## Installation Guide
-A set of installation and configuration instructions for an application that runs in Salesforce.  
+A set of installation and configuration instructions for an application that runs in Salesforce.
 
 {{< pdf-viewer file="/pdfs/sf_installation_guide.pdf" >}}
 
@@ -17,7 +17,7 @@ Overview of networking, software, and hardware requirements necessary for implem
 
 
 ## Administrator Guide
-Aa guide for administering an application that integrates with Salesforce.  
+A guide for administering an application that integrates with Salesforce.
 
 {{< pdf-viewer file="/pdfs/sf_admin_guide.pdf" >}}
 

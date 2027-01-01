@@ -1,0 +1,4 @@
+title = "Dan Finn"
+baseURL = "/"
+contentDir = "content/en"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]

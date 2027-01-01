@@ -1,0 +1,21 @@
+<section class="catalog" aria-label="API explorer">
+  <script type="application/json" data-spec>{{ readFile "static/DANFINN5-EuroClassics-1.0.0-resolved.json" | transform.Unmarshal | jsonify | safeJS }}</script>
+  <label for="task">Find a request</label>
+  <input id="task" type="search" maxlength="120" autocomplete="off" spellcheck="false" value="Find a 1988 Porsche" placeholder="Try a keyword or HTTP method">
+  <div class="examples">
+    <button type="button">Find a 1988 Porsche</button>
+    <button type="button">Add a second car</button>
+    <button type="button">Delete a collection</button>
+  </div>
+  <div id="matches" aria-live="polite" aria-atomic="true"></div>
+  <details class="evaluation">
+    <summary>How well does the search work?</summary>
+    {{ with site.Data.catalog }}
+    <p>In {{ .tasks }} hand-picked examples, searching HTTP methods, paths and OpenAPI summaries ranked the intended request first {{ .baseline }} times. Including task names and keywords raised that to {{ .enriched }}.</p>
+    <p>The test uses ClickHouse to score the sample queries offline. Your searches stay in this browser.</p>
+    {{ range .misses }}<p>One miss was “{{ . }}”.</p>{{ end }}
+    {{ end }}
+  </details>
+  <noscript>Enable JavaScript to try the search or open the specification above.</noscript>
+</section>
+<script src="/portfolio/catalog.js" defer></script>

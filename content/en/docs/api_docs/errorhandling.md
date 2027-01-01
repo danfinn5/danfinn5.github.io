@@ -1,35 +1,19 @@
 ---
-title: "Error Handling"
+title: Troubleshooting requests
 weight: 5
-description: "Common errors and how to resolve them."
+description: How to spot common mistakes when preparing a sample request.
 ---
 
-This section provides guidance on common errors you may encounter when using the API and how to resolve them.
+The specification describes successful responses. These checks help you review a request before testing it. A mock server may accept requests that a live service would reject.
 
-## Common HTTP Status Codes
+## A search returns no cars
 
-- **400 Bad Request**  
-  The request was malformed or missing required parameters. Double-check your input data and parameters.
+Check the query parameters against the [reference](/docs/api_docs/reference/). Use an integer for `year`. Remove one filter at a time to find the condition that excludes the car.
 
-- **401 Unauthorized**  
-  The authentication token is missing or invalid. Make sure your OAuth2 token is present in the Authorization header.
+## An update loses an existing car
 
-- **403 Forbidden**  
-  You do not have the necessary permissions to access the resource. Verify your token scopes.
+Compare the previous collection with the JSON sent in the `PUT` request. The replacement needs the full list of IDs. See [Add a second car](/docs/api_docs/use_cases/#add-a-second-car).
 
-- **404 Not Found**  
-  The requested resource does not exist. Ensure the endpoint and resource ID are correct.
+## A collection request has the wrong shape
 
-- **500 Internal Server Error**  
-  An error occurred on the server side. Retry the request after some time or contact support if the issue persists.
-
-## Troubleshooting Tips
-
-- **Invalid Tokens**  
-  Make sure your access token is valid and hasn’t expired. If the token has expired, use the refresh token to get a new one.
-
-- **Missing Parameters**  
-  Review the API documentation to ensure that you are sending all required parameters in your request.
-
-- **Rate Limiting**  
-  If you hit rate limits, the API will return a 429 Too Many Requests error. Wait for a few seconds and retry the request.
+Include a string for `name`. Each entry in `cars` must be a string ID. A nested car object or a numeric ID does not match the schema.

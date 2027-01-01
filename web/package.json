@@ -1,0 +1,31 @@
+{
+  "name": "dan-finn-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-output.ts",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:catalog": "node tests/check-catalog.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.13",
+    "@cloudflare/nimbus-docs": "0.21.1",
+    "astro": "7.5.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "~5.9.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
