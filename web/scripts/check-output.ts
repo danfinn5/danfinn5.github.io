@@ -9,6 +9,7 @@ const paths = ['about', 'engineering', 'writing', 'cars', 'resume'];
 const expected = new Set([
   'index.html', '404.html', 'index.md', 'llms.txt', 'portfolio/mark.svg',
   'portfolio/layers.svg', 'portfolio/dan-finn.jpg', 'resume/Daniel-Finn-Resume.pdf', 'DANFINN5-EuroClassics-1.0.0-resolved.json',
+  'fonts/DMSans_400Regular.woff', 'fonts/DMSans_700Bold.woff', 'fonts/OFL.txt',
   ...paths.flatMap(p => [p + '/index.html', p + '/index.md']),
 ]);
 // A private build has no canonical URL. Keep portable Markdown and the index,
@@ -33,7 +34,7 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
     files.add(name);
     continue;
   }
-  if (name.endsWith('.jpg')) {
+  if (name.endsWith('.jpg') || name.endsWith('.woff')) {
     files.add(name);
     continue;
   }

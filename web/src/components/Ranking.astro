@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { benchmark } from '../lib/work';
+---
+<div class="rank-board">
+  <fieldset>
+    <legend class="sr-only">Compare two versions of the documentation search ranker</legend>
+    <div class="rank-top">
+      <span class="instrument">Search replay</span>
+      <div class="pair">
+        <label><input type="radio" name="version" value="before" />Before</label>
+        <label><input type="radio" name="version" value="after" checked />After</label>
+      </div>
+    </div>
+    <div class="phrase">
+      <Icon name="search" size={20}/>
+      <span>create a kubernetes cluster</span>
+      <label class="cli"><input type="checkbox" aria-label="Include doctl in this search" /> <span>doctl</span></label>
+    </div>
+    <div class="wire" aria-hidden="true"></div>
+    <div class="hit" aria-live="polite">
+      <div class="guide"><Icon name="book" /><span>How to Create a Kubernetes Cluster</span></div>
+      <div class="command"><Icon name="shell" /><span>doctl kubernetes cluster create</span></div>
+      <span class="hit-meta">First result</span>
+    </div>
+    <div class="reason" aria-live="polite">
+      <span class="old">A command ranked first even when the query didn't mention the CLI.</span>
+      <span class="new">A general task gets the guide. Try adding <code>doctl</code>.</span>
+      <span class="specific">The query names the CLI, so the command is a better match.</span>
+    </div>
+    <div class="ticks" aria-hidden="true">
+      {Array.from({length:benchmark.total}, (_, i) =>
+        <span class={i < benchmark.before ? 'base' : i < benchmark.after ? 'gain' : undefined}></span>)}
+    </div>
+    <div class="rank-foot">
+      <span>Correct first results</span>
+      <strong aria-live="polite"><span class="old">{benchmark.before}</span><span class="new">{benchmark.after}</span> / {benchmark.total}</strong>
+    </div>
+  </fieldset>
+</div>

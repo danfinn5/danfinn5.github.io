@@ -1,35 +1,71 @@
 ---
 import Site from '../layouts/Site.astro';
-import { getVisibleEntries } from '@cloudflare/nimbus-docs/runtime';
-const projects = (await getVisibleEntries()).filter(({data})=>data.weight)
-  .sort((a,b) => a.data.weight! - b.data.weight!);
+import Coupe from '../components/Coupe.astro';
+import Icon from '../components/Icon.astro';
+import Ranking from '../components/Ranking.astro';
+import Route from '../components/Route.astro';
+import { benchmark, endpoint, reference } from '../lib/work';
+import report from '../data/catalog.json';
 ---
-<Site title="Documentation engineering" description="Dan Finn manages the product documentation team at DigitalOcean. Explore his technical writing, open-source contributions and personal projects.">
-  <div class="intro">
-    <div>
-      <p class="label">Manager, Technical Writing <span>/</span> DigitalOcean</p>
-      <h1>Documentation<br />engineering<span>.</span></h1>
-      <div class="lead">
-        <p>I lead DigitalOcean’s product documentation team. We write docs for developers and the AI coding agents that read them, and we build the automation that keeps those docs current.</p>
+<Site title="Documentation engineering" description="Dan Finn leads DigitalOcean's documentation platform engineering team. Explore his search API, cloud networking guides and interactive API examples.">
+  <div class="home">
+    <section class="bio" aria-label="Introduction">
+      <h1>Dan Finn<span>.</span></h1>
+      <p class="role">Documentation engineering</p>
+      <p class="bio-copy">I lead the docs platform engineering team at DigitalOcean. We write the docs, build the publishing tools and run the site.</p>
+      <div class="links">
+        <a href="mailto:danfinn5@gmail.com"><Icon name="mail" size={17} /> Email me</a>
+        <a href="https://www.linkedin.com/in/danielrfinn/">LinkedIn <Icon name="external" size={16}/></a>
       </div>
-      <div class="actions flex items-center">
-        <a class="button" href="#work">See my work</a>
-        <a href="/resume/">View résumé</a>
-      </div>
-    </div>
-    <img class="drawing" src="/portfolio/layers.svg" alt="" width="500" height="440" />
+      <a href="#garage" class="blueprint" aria-label="Jump to my classic car API demo">
+        <Coupe id="profile"/>
+        <span>1988 Porsche 944 <Icon name="down" size={14}/></span>
+      </a>
+    </section>
+    <section id="work" aria-label="Selected work">
+      <ol class="projects">
+        <li>
+          <p class="eyebrow"><span>01</span> Engineering · DigitalOcean</p>
+          <h2><a href="/engineering/">Documentation platform<Icon name="arrow" size={25}/></a></h2>
+          <p>I built the search API, the automation service, and the AI-readability layer that made DigitalOcean's docs readable by coding agents. My ranking changes put the right page first for <strong>{benchmark.after} of {benchmark.total} test queries</strong>, up from {benchmark.before}. I expanded the search index from 319 to <strong>4,579 pages</strong> and the docs scored <strong>99 on three agent-readiness scanners</strong>.</p>
+          <Ranking />
+          <div class="links">
+            <a href="/engineering/">Full case study <Icon name="arrow"/></a>
+            <a href={endpoint}>Go code <Icon name="external" size={15}/></a>
+            <a href={benchmark.url}>Benchmark <Icon name="external" size={15}/></a>
+            <a href={reference}>API reference <Icon name="external" size={15}/></a>
+          </div>
+        </li>
+        <li>
+          <p class="eyebrow"><span>02</span> Writing · DigitalOcean</p>
+          <h2><a href="/writing/">Cloud networking guides<Icon name="arrow" size={25}/></a></h2>
+          <p>Changing the default route on a server can drop your SSH connection. My guide shows how to test a new route through a NAT gateway before making it permanent.</p>
+          <a class="art-link" href="/writing/" aria-label="Read about the networking guides"><Route /></a>
+          <div class="links">
+            <a href="/writing/">All writing samples <Icon name="arrow"/></a>
+            <a href="https://docs.digitalocean.com/products/networking/vpc/how-to/configure-droplet-nat-gateway/">NAT gateway guide <Icon name="external" size={15}/></a>
+          </div>
+        </li>
+        <li id="garage">
+          <p class="eyebrow"><span>03</span> API demo · Personal project</p>
+          <h2><a href="/cars/">Classic European Cars API<Icon name="arrow" size={25}/></a></h2>
+          <p>I built a fictional API around my car hobby to show what happens when you search by task instead of endpoint. Try adding a second car without losing the first.</p>
+          <a class="garage-link" href="/cars/">
+            <div><code>PUT /collections/collection123</code><span>Open the garage <Icon name="arrow" /></span></div>
+            <Coupe id="collection"/>
+          </a>
+          <p class="note">I tested the search against {report.tasks} tasks. Adding everyday words like "garage" to the index raised the number of correct first results from {report.baseline} to {report.enriched}. <a href="https://github.com/danfinn5/danfinn5.github.io/blob/main/tools/catalog.sql">See the ClickHouse query</a>.</p>
+        </li>
+      </ol>
+      <section class="team">
+        <p class="eyebrow">Leading the team</p>
+        <h2>From writing guides to running the platform</h2>
+        <p>I joined DigitalOcean to write networking guides and built a Go automation service on my own. Today I manage five writers who are growing into documentation platform engineers — shipping Go services, running LLM evaluations and taking operational ownership of the docs site. One led the search API rollout. Another took over the agent tests I started. I opened docs contribution to 75 people across engineering and product, and 15 outside contributors shipped changes in the first month.</p>
+        <div class="links">
+          <a href="/about/">My background <Icon name="arrow"/></a>
+          <a href="/resume/">View résumé <Icon name="arrow"/></a>
+        </div>
+      </section>
+    </section>
   </div>
-  <section id="work" aria-labelledby="selected">
-    <h2 id="selected">Selected work</h2>
-    <ol class="projects">
-      {projects.map(({id,data}) => (
-        <li><a href={'/' + id + '/'}>
-          <span class="category">{data.topic}</span>
-          <span class="summary"><strong>{data.headline || data.title}</strong>
-            <span>{data.description}</span>
-          </span>
-        </a></li>
-      ))}
-    </ol>
-  </section>
 </Site>

@@ -1,8 +1,10 @@
 ---
 import '../styles/site.css';
+import Icon from '../components/Icon.astro';
 interface Props { title: string; description?: string; markdown?: string }
 const { title, description, markdown } = Astro.props;
-const menu = [['Engineering', '/engineering/'], ['Writing', '/writing/'], ['API demo', '/cars/'], ['About', '/about/'], ['Résumé', '/resume/']];
+const path = Astro.url.pathname;
+const menu = [['Work', '/'], ['About', '/about/'], ['Résumé', '/resume/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -11,23 +13,27 @@ const menu = [['Engineering', '/engineering/'], ['Writing', '/writing/'], ['API 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <title>{title === 'Dan Finn' ? 'About Dan Finn' : title + ' · Dan Finn'}</title>
+    <title>{path === '/' ? 'Dan Finn · Documentation engineering' : title === 'Dan Finn' ? 'About Dan Finn' : title + ' · Dan Finn'}</title>
     <link rel="icon" href="/portfolio/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff" crossorigin href="/fonts/DMSans_700Bold.woff" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="mast wrap flex items-center justify-between">
-      <a class="brand flex items-center" href="/"><img src="/portfolio/mark.svg" width="36" height="36" alt="" />Dan Finn</a>
-      <nav aria-label="Main" class="flex items-center">
-        {menu.map(([name, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{name}</a>)}
+    <header class="mast wrap">
+      <a aria-label="Dan Finn, home" class="brand" href="/">
+        <img src="/portfolio/mark.svg" width="46" height="31" alt="" />
+        {path !== '/' && <span>Dan Finn</span>}
+      </a>
+      <nav aria-label="Main">
+        {menu.map(([name, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{name}</a>)}
+        <a class="git" href="https://github.com/danfinn5">GitHub <Icon name="external" size={15}/></a>
       </nav>
-      <a class="contact" href="mailto:danfinn5@gmail.com">Email me</a>
     </header>
     <main id="main" class="wrap"><slot /></main>
-    <footer class="wrap flex items-center justify-between">
+    <footer class="wrap">
       <span>Dan Finn <span class="place"> / Somerville, MA</span></span>
-      <div class="flex flex-wrap gap-5">
+      <div>
         <a href="https://github.com/danfinn5">GitHub</a>
         <a href="https://www.linkedin.com/in/danielrfinn/">LinkedIn</a>
         <a href="mailto:danfinn5@gmail.com">Email</a>

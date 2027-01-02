@@ -1,0 +1,88 @@
+.garage {
+  --garage-blue: #144dce;
+  --garage-rule: #c8d9f7;
+  margin-block: .8rem;
+}
+.garage > p { margin: 0 0 .5rem }
+.garage-controls,
+.garage-controls label,
+.garage-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+}
+.garage-controls { margin-bottom: .65rem }
+.garage-controls label,
+.garage-controls button {
+  min-height: 2.75rem;
+  color: var(--garage-blue);
+  font-size: .96rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.garage-controls input[type="checkbox"] {
+  appearance: auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--garage-blue);
+  cursor: pointer;
+}
+.garage-controls button {
+  font-family: inherit;
+  padding: .25rem .6rem;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.garage-controls button:disabled { color: #52637e; text-decoration: none; cursor: default }
+.garage-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .75rem;
+  margin-bottom: .7rem;
+}
+.garage .garage-view pre {
+  min-width: 0;
+  margin: 0;
+  padding: .9rem;
+  font-size: clamp(.77rem, 3.8vw, .9rem);
+  line-height: 1.5;
+}
+.garage-result {
+  display: grid;
+  align-content: center;
+  gap: .6rem;
+  padding: 1rem;
+  color: #112443;
+  background: #eef4ff;
+  border: 1px solid var(--garage-rule);
+  border-radius: .35rem;
+}
+.garage-result strong {
+  font: 600 .78rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--garage-blue);
+}
+.garage-slot {
+  background: white;
+  border: 1px solid var(--garage-rule);
+  border-left: 3px solid var(--garage-blue);
+  padding: .65rem;
+  font-size: .95rem;
+  font-weight: 600;
+}
+.garage-slot code { font: .8rem/1.5 var(--mono) }
+.garage-slot[data-removed="true"] {
+  color: #52637e;
+  background: transparent;
+  border: 1px dashed #8196b8;
+  border-left-width: 3px;
+}
+.garage-result p { margin: 0; font-size: .92rem; line-height: 1.5 }

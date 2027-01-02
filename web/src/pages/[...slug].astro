@@ -1,7 +1,9 @@
 ---
 import { getDocsStaticPaths, getDocsPage } from '@cloudflare/nimbus-docs/runtime';
+import Ranking from '../components/Ranking.astro';
+import Route from '../components/Route.astro';
+import Icon from '../components/Icon.astro';
 import Catalog from '../components/Catalog';
-import SearchComparison from '../components/SearchComparison';
 import Site from '../layouts/Site.astro';
 import Resume from '../components/Resume.astro';
 export const getStaticPaths = getDocsStaticPaths;
@@ -20,9 +22,14 @@ const { title, description, kicker } = entry.data;
         <a href={markdownUrl} class="text-sm font-medium" type="text/markdown">View Markdown</a>
       </div>
       <h1>{title}</h1>
+      {entry.id === 'engineering' && <>
+        <Ranking />
+        <p class="note">This example replays a query from the <a href="https://github.com/digitalocean-labs/mcp-digitalocean/pull/531">public benchmark</a>. The score covers all 94 tasks.</p>
+      </>}
+      {entry.id === 'writing' && <Route />}
       <div class="prose"><Content /></div>
-      {entry.id === 'engineering' && <SearchComparison client:load />}
       {entry.id === 'cars' && <Catalog client:load />}
+      <a class="return" href="/"><Icon name="back"/> Selected work</a>
     </article>
   )}
 </Site>

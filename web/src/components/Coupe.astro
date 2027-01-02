@@ -1,0 +1,52 @@
+---
+/* Side elevation. Keep wheel centers, axle guides and rim marks on the same axes. */
+interface Props { id: string }
+const { id } = Astro.props;
+const centers = [130, 456];
+---
+<svg aria-hidden="true" class="coupe" viewBox="0 0 600 235" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id={id + "-hatch"} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V5" stroke-width="2"/></pattern>
+    <pattern id={id + "-glass"} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(39)"><path d="M0 0V8" opacity=".45"/></pattern>
+  </defs>
+  <g stroke-width="1.2" opacity=".54">
+    <path d="M10 201H590M36 93V214M563 70V214M256 27h162M26 218H574" />
+    <path d="M36 222l8-8m-8 0 8 8m515 0 8-8m-8 0 8 8M10 160H590M130 54V209M456 54v155" stroke-dasharray="7 5"/>
+    <path d="M134 103 342 23m-82 5 289 56M25 119l518-38" stroke-dasharray="2 6"/>
+  </g>
+  <ellipse fill={`url(#${id}-hatch)`} stroke="none" cx="305" cy="197" rx="240" ry="5" opacity=".65"/>
+  <g stroke-width="2.65">
+    <path fill="var(--paper)" d="m32 137 4-10q11-13 25-16l111-19 39-8q26-20 79-45 16-8 38-8 40-2 84 9L530 83l29 2-3 27 11 7-3 28-30 20-37 7H87l-48-8-9-11Z"/>
+    <path fill={`url(#${id}-glass)`} d="M222 87q36-29 85-46c21-5 53-5 81 2l87 32-98 5Z"/>
+    <path fill="currentColor" d="M359 37h9l-5 43-10 1zM402 49l83 28h-20l-36-12z"/>
+    <path d="M218 88 208 92l-5 4q-6 30-2 65l7 7h137q18-14 24-51l2-34m-10-44-6 41M377 40l-4 39m10-38 45 35M227 87l5-1M195 90l-23 6-84 11M460 83l97 3" stroke-width="1.6"/>
+    <path d="M210 84q35-30 82-46l-30 16-44 31ZM394 37l30 5 107 38h30l3 7-31 2z" fill="currentColor"/>
+    <path d="M20 143h51l10 7h95l10-4h211l14 4M33 137l44-3m105-2 218-7m100-5 62-5M38 127l48-4M498 155l49-7-13 14-36 7M206 166l142-2 52-4" stroke-width="1.4"/>
+    <path fill={`url(#${id}-hatch)`} d="m37 152 49-4 1 23-48-8zm149-3 212-5v26l-214 2zm314 4 40-4-8 13-29 9z"/>
+    <path d="m32 147 40-1M194 146l201-6m106-4 59-7m-381 39h221M41 160l28 2m29-59 38-6 46-5M36 132h24" />
+    <path d="m227 78 19-6 11 3-6 10-19 1-2 6-7-2Z" fill="var(--paper)"/>
+    <path d="M235 85h15l-4 6-11 1zm99 14h20v4h-20zM503 96l51-2-1 15-47 2z" fill="currentColor"/>
+    <path d="M521 98v9m9-9v9m10-9v9M336 101h13" stroke="var(--paper)" stroke-width="1.8"/>
+    <path d="M58 112l33-4-10 7-34 6m145-24 2 13M49 151h18v5H49zM509 124h15v4h-15zM180 118h9v4h-9z"/>
+    <path d="M75 170c-4-92 107-96 110 0M399 172c-3-99 113-100 112-2" stroke-width="1.3"/>
+    <g>
+      {centers.map(x => (
+        <g transform={'translate('+x+' 156)'}>
+          <path d="M-49 18c-6-89 104-89 98 0" fill="var(--paper)" stroke-width="4"/>
+          <circle r="44" fill="var(--paper)" stroke-width="3.5"/>
+          <circle r="39" stroke="currentColor" stroke-width="6"/>
+          <circle r="32" stroke-width="2"/>
+          <circle r="28" stroke-width="1.3"/>
+          <circle r="6"/>
+          {Array.from({length:5}, (_,k) => (
+            <g transform={'rotate('+72*k+')'}>
+              <ellipse cy="-19" rx="6.6" ry="5.5" fill="currentColor"/>
+              <circle cy="-10" r="1.5" stroke-width="1.5" transform="rotate(36)"/>
+            </g>
+          ))}
+          <path d="M0-58V58M-62 0H62" stroke-width="1" stroke-dasharray="4 5" />
+        </g>
+      ))}
+    </g>
+  </g>
+</svg>
