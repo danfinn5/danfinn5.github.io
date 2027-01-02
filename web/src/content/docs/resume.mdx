@@ -14,38 +14,30 @@ I lead five technical writers at DigitalOcean. We're responsible for what the do
 ### Manager, Technical Writing *Sep 2026 – Present*
 
 - Lead DigitalOcean's documentation platform engineering team. We write the product docs, build Go services and run [docs.digitalocean.com](https://docs.digitalocean.com/). I set the roadmap with Product and Engineering and review code and docs.
-- Built the [Documentation Search API](https://github.com/digitalocean-labs/mcp-digitalocean/pull/533) in Go and wrote the [API reference](https://docs.digitalocean.com/reference/mcp/documentation-search-api/). Scripts and editor plugins can query the same index as our open-source MCP server with one HTTP request.
-- Changed [how search ranks results](https://github.com/digitalocean-labs/mcp-digitalocean/pull/531) so "create a Kubernetes cluster" returns the guide and adding "doctl" brings up the command reference. The right page ranked first on **74 of 94 test queries, up from 50**.
-- [Expanded the search index](https://github.com/digitalocean-labs/mcp-digitalocean/pull/511) from 319 to **4,579 searchable pages** and from 12 to 218 support articles.
-- Made the API and MCP tools share a single client and cache. Wrote an integration test that checks ranked results against the live index, sends invalid parameters and verifies rate limiting.
-- Coached writers as they took ownership of the Search API rollout, publishing automation and tests for coding agents. Wrote the contribution guide for engineers and product managers — **75 enrolled, 15 outside contributors shipped in the first month**.
-- Designed the CDN rules that serve Markdown at any docs URL on request. Wrote a [setup guide for coding agents](https://docs.digitalocean.com/get-started.md) and linked to it from the CLI after sign-in.
-- Docs scored **99 on AFDocs, Fern and Mintlify** agent-readiness scanners, ahead of AWS and Google Cloud on all three.
-- Wrote a research report on AI documentation freshness analyzing how ChatGPT, Gemini and Claude.ai consume docs differently than coding assistants.
+- Built the [Documentation Search API](https://github.com/digitalocean-labs/mcp-digitalocean/pull/533) in Go and wrote the [API reference](https://docs.digitalocean.com/reference/mcp/documentation-search-api/). [Rewrote ranking](https://github.com/digitalocean-labs/mcp-digitalocean/pull/531) so the right page ranked first on **74 of 94 test queries, up from 50**. [Expanded the index](https://github.com/digitalocean-labs/mcp-digitalocean/pull/511) from 319 to **4,579 pages**.
+- Coached writers as they took ownership of the Search API rollout, publishing automation and tests for coding agents. Wrote the contribution guide — **75 enrolled, 15 outside contributors shipped in the first month**.
+- Designed CDN rules that serve Markdown at any docs URL. Wrote a [setup guide for coding agents](https://docs.digitalocean.com/get-started.md). Docs scored **99 on three agent-readiness scanners**. Wrote a research report on AI documentation freshness.
 
 ### Senior Technical Writer II *Oct 2025 – Aug 2026*
 
-- Built the team's Go automation service and CI/CD pipeline from scratch. Moved scheduled publishing jobs onto the service. Teammates extended it to check the docs against live product data and refresh pricing every hour.
-- Took over operations for docs.digitalocean.com. Found no working uptime monitoring — set it up with Cloud Operations. Wrote the escalation procedures and recovery playbook.
-- Added [four tools](https://github.com/digitalocean-labs/mcp-digitalocean/pull/295) for finding and reading docs to the open-source Model Context Protocol (MCP) server.
-- Wrote [networking guides](https://docs.digitalocean.com/products/networking/vpc/how-to/configure-droplet-nat-gateway/) on changing the default route without losing SSH access and [updating routes for VPC peering](https://docs.digitalocean.com/products/networking/vpc/how-to/update-peering-routes/). Documented Private Droplets from preview through general availability.
-- Automated [Vale package](https://github.com/digitalocean/vale-package) releases and added rules for weak openings and number formatting.
-- Split the docs into smaller Markdown bundles so agents can read one product's docs at a time.
+- Built the team's Go automation service and CI/CD pipeline from scratch. Teammates extended it to check docs against live product data and refresh pricing every hour.
+- Took over operations for docs.digitalocean.com. Found no working uptime monitoring — set it up with Cloud Operations.
+- Added [four tools](https://github.com/digitalocean-labs/mcp-digitalocean/pull/295) for finding and reading docs to the open-source MCP server. Wrote [networking guides](https://docs.digitalocean.com/products/networking/vpc/how-to/configure-droplet-nat-gateway/) and documented Private Droplets from preview through GA.
 - Used Snowflake to measure the time from signup to a developer's first successful API call.
 
 ## Earlier experience
 
 ### **Epsilon** — Senior Technical Writer, then Lead Technical Writer *Nov 2024 – Oct 2025*
 
-Wrote shell scripts that used the pull request title and target branch to select and deploy docs in Bamboo. Blocked merges from stale forks and sent feedback to authors in Teams. Trained writers in Git and code review.
+Built CI/CD scripts to select and deploy docs in Bamboo. Trained writers in Git and code review.
 
 ### **Takeoff Technologies** — Senior Technical Writer *Mar 2020 – Sep 2024*
 
-Joined as the first technical writer and managed contractors and interns. Built the Hugo docs site and worked with engineers on its Terraform deployment. Automated **90% of the release notes workflow** with Python and GitHub Actions. Tested releases in Google Cloud, deployed to production and took on-call shifts.
+First technical writer. Built the Hugo docs site with Terraform. Automated **90% of the release notes workflow** with Python and GitHub Actions. Deployed to production and took on-call shifts.
 
 ### **Fuze** — Manager, Product Documentation / Lead Content Developer *Dec 2017 – Mar 2020*
 
-Rebuilt the docs team, hired and trained a writer and launched a Zendesk knowledge base with **up to 10,000 monthly visitors**. Used Hotjar and Google Analytics to find where readers got stuck.
+Hired and trained a writer. Launched a Zendesk knowledge base with **up to 10,000 monthly visitors**.
 
 ### **Eze Software Group** — Writer to Associate Director, Technical Communications *Dec 2010 – Dec 2017*
 

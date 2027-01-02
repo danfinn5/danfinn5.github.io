@@ -294,7 +294,8 @@ footer div { gap: 1.3rem }
 #markdown-view pre { padding-block: 1rem; border-block: 1px solid var(--rule); max-height: 58dvh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: .915rem/1.6 var(--mono) }
 @media print {
   @page resume { size: letter; margin: .43in .55in }
-  .skip, .resume-tools, #markdown-view { display: none }
+  .skip, .mast, footer, .resume-tools, #markdown-view { display: none }
+  .wrap { max-width: none; padding: 0 }
   .resume { page: resume; max-width: none; margin: 0 }
   .resume-copy { font: 10pt/1.2 Arial, "Liberation Sans", sans-serif; color: #222f35 }
   .resume-copy h1, .resume-copy h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.035em }
