@@ -87,7 +87,7 @@ def exercise(base):
             check_resume(page, base)
             page.goto(base)
             assert page.locator("#work li").count() == 3
-            page.locator('#work a[href="/cars/"]').click()
+            page.locator('#work h2 a[href="/cars/"]').click()
             for label, method in [("Add a second car", "PUT /collections/"),
                                   ("Delete a collection", "DELETE /collections/"),
                                   ("Find a 1988 Porsche", "GET /cars?")]:
